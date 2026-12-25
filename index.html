@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DOI Teknik AC — Diagnosa Masalah AC, Estimasi Biaya &amp; Service Jakarta Bekasi</title>
+  <meta name="description" content="Cek penyebab masalah AC Anda secara mandiri, hitung estimasi biaya cuci/service/freon, cek jangkauan Jakarta &amp; Bekasi, dan pesan teknisi bergaransi 30 hari via WhatsApp." />
+  <meta name="theme-color" content="#0B2545" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="apple-touch-icon" href="assets/favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" /></noscript>
+
+  <style>
+    :root {
+      --bg: #F3F8FC;
+      --surface: #FFFFFF;
+      --surface-soft: #EBF3FA;
+      --navy: #0B2545;
+      --blue: #0284C7;
+      --cyan: #06B6D4;
+      --mint: #0D9488;
+      --amber: #D97706;
+      --danger: #DC2626;
+      --ink: #0F1E33;
+      --muted: #52647A;
+      --line: #D8E5F1;
+      --radius: 18px;
+      --radius-sm: 12px;
+      --shadow-sm: 0 8px 22px rgba(11, 37, 69, 0.06);
+      --shadow-lg: 0 22px 54px rgba(11, 37, 69, 0.14);
+      --max: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(880px 520px at 6% 4%, rgba(6, 182, 212, 0.12), transparent 64%),
+        radial-gradient(820px 500px at 94% 10%, rgba(2, 132, 199, 0.12), transparent 66%),
+        var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+
+    .container { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 120;
+      background: linear-gradient(90deg, #0B2545, #0284C7 50%, #22D3EE 100%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 13px; border-radius: 999px;
+      background: rgba(2, 132, 199, 0.10);
+      border: 1px solid rgba(2, 132, 199, 0.22);
+      color: #0369A1; font-size: 11.5px; font-weight: 800;
+      letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .eyebrow::before {
+      content: ""; width: 7px; height: 7px; border-radius: 50%;
+      background: #06B6D4; box-shadow: 0 0 8px rgba(6, 182, 212, 0.7);
+    }
+
+    .section { padding: 80px 0; }
+    .section-alt {
+      background:
+        radial-gradient(640px 360px at 10% 18%, rgba(6, 182, 212, 0.09), transparent 65%),
+        radial-gradient(620px 380px at 92% 82%, rgba(2, 132, 199, 0.08), transparent 65%),
+        repeating-linear-gradient(-45deg, rgba(11, 37, 69, 0.016) 0 1px, transparent 1px 18px),
+        #EBF3FA;
+      border-block: 1px solid var(--line);
+    }
+    .section-head {
+      max-width: 700px; margin: 0 auto 40px; text-align: center;
+    }
+    .section-head h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(28px, 3.8vw, 42px);
+      line-height: 1.12; letter-spacing: -0.03em;
+      margin: 14px 0 10px; color: var(--navy);
+    }
+    .section-head p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* Shiny Buttons */
+    .btn {
+      position: relative; overflow: hidden; isolation: isolate;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 12px; border: 1px solid transparent;
+      font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap;
+      transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+    }
+    .btn::after {
+      content: ""; position: absolute; top: -40%; left: -75%; width: 52%; height: 180%;
+      transform: skewX(-24deg);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.48), transparent);
+      transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none; z-index: 2;
+    }
+    .btn:hover::after { left: 135%; }
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0EA5E9 0%, #0284C7 52%, #0B2545 100%);
+      color: #fff; border-color: rgba(186, 230, 253, 0.4);
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.28), inset 0 1px 1px rgba(255,255,255,0.45);
+    }
+    .btn-wa {
+      background: linear-gradient(135deg, #22C55E 0%, #16A34A 58%, #0F766E 100%);
+      color: #fff; border-color: rgba(187, 247, 208, 0.45);
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.26), inset 0 1px 1px rgba(255,255,255,0.45);
+    }
+    .btn-outline {
+      background: linear-gradient(180deg, #FFFFFF, #F2F7FB);
+      color: var(--navy); border-color: #C5D7E8;
+      box-shadow: 0 6px 16px rgba(11, 37, 69, 0.06), inset 0 1px 0 #fff;
+    }
+    .btn-outline:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* Navbar */
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 60;
+      background: rgba(243, 248, 252, 0.90);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 18px; position: relative;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 11px;
+      background: linear-gradient(135deg, #0284C7, #0B2545);
+      display: grid; place-items: center; color: #fff;
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.26);
+    }
+    .brand-text strong {
+      display: block; font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px; color: var(--navy); line-height: 1.1;
+    }
+    .brand-text small { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .nav-links {
+      display: flex; align-items: center; gap: 22px; font-size: 13.5px; font-weight: 600; color: #2B425B;
+    }
+    .nav-links a { white-space: nowrap; transition: color .2s ease; }
+    .nav-links a:hover { color: var(--blue); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-actions .btn { padding: 10px 16px; font-size: 13px; }
+    .menu-btn {
+      display: none; width: 42px; height: 42px; border-radius: 11px;
+      border: 1px solid var(--line); background: #fff; color: var(--navy); font-size: 20px; cursor: pointer;
+    }
+
+    /* Demo Notice Banner */
+    .demo-banner {
+      background: linear-gradient(90deg, #0B2545, #0E3A63);
+      color: #E0F2FE; text-align: center; padding: 8px 16px; font-size: 12px; font-weight: 600;
+    }
+    .demo-banner strong { color: #67E8F9; }
+
+    /* Hero */
+    .hero {
+      position: relative; isolation: isolate; contain: paint;
+      padding: 50px 0 68px;
+      background:
+        radial-gradient(620px 420px at 14% 24%, rgba(6, 182, 212, 0.16), transparent 68%),
+        radial-gradient(640px 440px at 88% 28%, rgba(2, 132, 199, 0.14), transparent 70%);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background-image:
+        linear-gradient(rgba(2, 132, 199, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(2, 132, 199, 0.055) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, #000 30%, transparent 92%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 45%, #000 30%, transparent 92%);
+      pointer-events: none;
+    }
+    .hero-grid {
+      display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 48px; align-items: center;
+    }
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(34px, 4.7vw, 54px); line-height: 1.07; letter-spacing: -0.035em;
+      margin: 16px 0 16px; color: var(--navy);
+    }
+    .hero h1 span {
+      background: linear-gradient(120deg, #0284C7, #06B6D4);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero-copy > p { font-size: 16px; color: var(--muted); max-width: 560px; margin: 0 0 26px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 26px; }
+    .trust-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      padding-top: 22px; border-top: 1px solid var(--line); max-width: 520px;
+    }
+    .trust-strip strong {
+      display: block; font-family: 'Space Grotesk', sans-serif; font-size: 18px; color: var(--navy);
+    }
+    .trust-strip span { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    .hero-media { position: relative; }
+    .hero-photo {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover;
+      border-radius: 24px; border: 6px solid #fff;
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(2, 132, 199, 0.2);
+    }
+    .hero-float {
+      position: absolute; left: -20px; bottom: 22px;
+      background: rgba(255,255,255,0.96); border: 1px solid rgba(2, 132, 199, 0.24);
+      border-radius: 16px; padding: 13px 16px; box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; gap: 12px; max-width: 280px;
+    }
+    .hero-float-ico {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, #0EA5E9, #06B6D4); color: #fff;
+      display: grid; place-items: center; font-size: 20px;
+    }
+    .hero-float strong { display: block; font-size: 13.5px; color: var(--navy); line-height: 1.2; }
+    .hero-float small { display: block; font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Brand Pills */
+    .brands-bar {
+      margin-top: 28px; display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+      gap: 10px 18px; padding: 16px 20px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .brands-bar span.lbl { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .brand-chip {
+      padding: 6px 14px; border-radius: 999px; background: #F0F6FB;
+      border: 1px solid #D8E5F1; font-size: 13px; font-weight: 800; color: var(--navy);
+      letter-spacing: 0.03em;
+    }
+
+    /* ============================================================
+       1. WIZARD DIAGNOSA MANDIRI AC
+    ============================================================ */
+    .diag-wrap {
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 24px; align-items: start;
+    }
+    .diag-panel {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 22px; padding: 26px; box-shadow: var(--shadow-sm);
+    }
+    .diag-step-title {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 14px; font-weight: 800; color: var(--navy); margin: 0 0 14px;
+    }
+    .diag-step-num {
+      width: 26px; height: 26px; border-radius: 50%;
+      background: linear-gradient(135deg, #0284C7, #0B2545); color: #fff;
+      font-size: 12px; display: grid; place-items: center; flex-shrink: 0;
+    }
+    .symptom-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 24px;
+    }
+    .symptom-btn {
+      display: flex; align-items: flex-start; gap: 11px; text-align: left;
+      padding: 13px 14px; border-radius: 14px;
+      border: 1.5px solid var(--line); background: #F8FBFE; color: var(--ink);
+      cursor: pointer; transition: all .2s ease;
+    }
+    .symptom-btn:hover { border-color: #7DD3FC; background: #F0F9FF; }
+    .symptom-btn.is-active {
+      border-color: var(--blue);
+      background: linear-gradient(145deg, #E0F2FE, #F0F9FF);
+      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.16);
+    }
+    .sym-ico {
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      background: #fff; border: 1px solid var(--line);
+      display: grid; place-items: center; font-size: 18px;
+    }
+    .symptom-btn.is-active .sym-ico {
+      background: linear-gradient(135deg, #0EA5E9, #0284C7); border-color: transparent;
+    }
+    .symptom-btn strong { display: block; font-size: 13.5px; color: var(--navy); line-height: 1.25; }
+    .symptom-btn small { display: block; font-size: 11.5px; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+
+    .diag-selects {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    }
+    .field label {
+      display: block; font-size: 11.5px; font-weight: 700; color: var(--muted);
+      margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .field select, .field input {
+      width: 100%; height: 42px; padding: 0 11px; border-radius: 10px;
+      border: 1px solid var(--line); background: #F8FBFE; color: var(--ink);
+      font-size: 13px; font-weight: 600; outline: none;
+    }
+    .field select:focus, .field input:focus { border-color: var(--blue); background: #fff; }
+
+    /* Diagnostic Result Card */
+    .diag-result {
+      background:
+        radial-gradient(420px 260px at 90% 8%, rgba(34, 211, 238, 0.22), transparent 65%),
+        linear-gradient(155deg, #0F355C 0%, #0B2545 65%, #07192E 100%);
+      color: #fff; border-radius: 22px; padding: 26px;
+      border: 1px solid rgba(103, 232, 249, 0.28);
+      box-shadow: var(--shadow-lg);
+    }
+    .urgency-badge {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 12px; border-radius: 999px; font-size: 11.5px; font-weight: 800;
+      letter-spacing: 0.04em; text-transform: uppercase;
+    }
+    .urgency-low { background: rgba(20, 184, 166, 0.22); color: #5EEAD4; border: 1px solid rgba(94, 234, 212, 0.4); }
+    .urgency-mid { background: rgba(245, 158, 11, 0.22); color: #FCD34D; border: 1px solid rgba(252, 211, 77, 0.4); }
+    .urgency-high { background: rgba(239, 68, 68, 0.25); color: #FCA5A5; border: 1px solid rgba(252, 165, 165, 0.45); }
+
+    .diag-result h3 {
+      font-family: 'Space Grotesk', sans-serif; font-size: 24px; line-height: 1.2;
+      margin: 12px 0 6px;
+    }
+    .diag-sub { font-size: 13px; color: #BFD8EC; margin: 0 0 18px; }
+    .diag-block {
+      background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px; padding: 14px 15px; margin-bottom: 12px;
+    }
+    .diag-block h4 {
+      margin: 0 0 8px; font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase;
+      color: #67E8F9;
+    }
+    .diy-list { display: grid; gap: 7px; }
+    .diy-item {
+      display: flex; align-items: flex-start; gap: 9px; font-size: 13px; color: #EAF4FB; cursor: pointer;
+    }
+    .diy-item input { margin-top: 3px; accent-color: #22D3EE; cursor: pointer; }
+    .cause-list { margin: 0; padding-left: 18px; font-size: 13px; color: #DCEBFA; }
+    .cause-list li { margin-bottom: 4px; }
+    .diag-rec {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 12px 14px; border-radius: 12px; background: rgba(6, 182, 212, 0.15);
+      border: 1px solid rgba(103, 232, 249, 0.3); margin: 14px 0 16px;
+    }
+    .diag-rec small { display: block; font-size: 11px; color: #BAE6FD; }
+    .diag-rec strong { font-size: 15px; color: #fff; }
+    .diag-actions { display: grid; gap: 9px; }
+    .diag-actions .btn { width: 100%; }
+    .diag-note {
+      font-size: 11.5px; color: #9FC2DE; margin: 10px 0 0; text-align: center;
+    }
+
+    /* ============================================================
+       2. KALKULATOR ESTIMASI BIAYA (PENGGANTI [wptb id=402])
+    ============================================================ */
+    .calc-grid {
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 24px; align-items: stretch;
+    }
+    .calc-panel {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 22px; padding: 26px; box-shadow: var(--shadow-sm);
+    }
+    .service-pills {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin-bottom: 20px;
+    }
+    .svc-pill {
+      padding: 11px 13px; border-radius: 12px; border: 1.5px solid var(--line);
+      background: #F8FBFE; color: var(--navy); text-align: left; cursor: pointer;
+      transition: all .2s ease;
+    }
+    .svc-pill strong { display: block; font-size: 13px; }
+    .svc-pill small { display: block; font-size: 11.5px; color: var(--muted); }
+    .svc-pill.is-active {
+      border-color: var(--blue); background: #E0F2FE;
+      box-shadow: 0 6px 16px rgba(2, 132, 199, 0.14);
+    }
+    .calc-controls {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: end; margin-bottom: 16px;
+    }
+    .qty-box {
+      display: flex; align-items: center; height: 42px; border: 1px solid var(--line);
+      border-radius: 10px; background: #F8FBFE; overflow: hidden;
+    }
+    .qty-box button {
+      width: 42px; height: 100%; border: 0; background: #E2EEF8;
+      color: var(--navy); font-size: 18px; font-weight: 800; cursor: pointer;
+    }
+    .qty-box button:hover { background: #CBE0F2; }
+    .qty-box span { flex: 1; text-align: center; font-weight: 800; font-size: 15px; color: var(--navy); }
+    .promo-check {
+      display: flex; align-items: center; gap: 9px; padding: 11px 13px;
+      background: #F0F9FF; border: 1px dashed #7DD3FC; border-radius: 11px;
+      font-size: 12.5px; font-weight: 600; color: #0369A1; cursor: pointer;
+    }
+    .promo-check input { accent-color: var(--blue); }
+
+    .calc-result {
+      background: linear-gradient(155deg, #FFFFFF, #F4F9FD);
+      border: 1.5px solid rgba(2, 132, 199, 0.25);
+      border-radius: 22px; padding: 28px; display: flex; flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+    .calc-result small.kicker {
+      font-size: 11.5px; font-weight: 800; color: var(--blue); letter-spacing: 0.06em; text-transform: uppercase;
+    }
+    .calc-total {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(30px, 3.8vw, 42px); font-weight: 700;
+      color: var(--navy); line-height: 1.1; margin: 10px 0 4px;
+    }
+    .calc-lines {
+      margin: 18px 0; padding: 16px 0; border-block: 1px solid var(--line);
+      display: grid; gap: 9px; font-size: 13.5px;
+    }
+    .calc-line { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); }
+    .calc-line strong { color: var(--navy); }
+    .warranty-chip {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 8px 12px; border-radius: 10px; background: #ECFEFF;
+      border: 1px solid #A5F3FC; color: #0E7490; font-size: 12.5px; font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .calc-result .btn { width: 100%; margin-top: auto; }
+    .calc-disclaimer { font-size: 11.5px; color: var(--muted); margin: 10px 0 0; text-align: center; }
+
+    /* ============================================================
+       3. JANGKAUAN AREA & 4. ESTIMATOR AC BEKAS
+    ============================================================ */
+    .split-tools {
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 24px; align-items: start;
+    }
+    .tool-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 22px; padding: 26px; box-shadow: var(--shadow-sm);
+    }
+    .tool-card h3 {
+      font-family: 'Space Grotesk', sans-serif; font-size: 22px; margin: 10px 0 6px; color: var(--navy);
+    }
+    .tool-card > p { font-size: 13.5px; color: var(--muted); margin: 0 0 18px; }
+
+    .area-filters { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 14px; }
+    .area-pill {
+      padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line);
+      background: #F8FBFE; color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .area-pill.is-active { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .area-tags {
+      display: flex; flex-wrap: wrap; gap: 7px; max-height: 220px; overflow-y: auto;
+      padding: 2px;
+    }
+    .area-tag {
+      padding: 6px 11px; border-radius: 9px; border: 1px solid #D3E4F2;
+      background: #F0F7FD; color: #164E63; font-size: 12px; font-weight: 600;
+      cursor: pointer; transition: all .15s ease;
+    }
+    .area-tag:hover, .area-tag.is-selected {
+      background: #0284C7; border-color: #0284C7; color: #fff;
+    }
+    .area-status {
+      margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+      background: #F0FDF4; border: 1px solid #BBF7D0; color: #166534;
+      font-size: 13px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+    }
+    .area-status.warn { background: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+
+    .tradein-result {
+      margin: 16px 0; padding: 16px; border-radius: 14px;
+      background: linear-gradient(135deg, #0B2545, #123E6B); color: #fff;
+    }
+    .tradein-result small { font-size: 11px; color: #BAE6FD; text-transform: uppercase; font-weight: 700; letter-spacing: 0.05em; }
+    .tradein-result strong { display: block; font-family: 'Space Grotesk', sans-serif; font-size: 24px; margin-top: 4px; }
+    .tradein-result span { display: block; font-size: 11.5px; color: #CBD5E1; margin-top: 4px; }
+
+    /* Technician Spotlight + FAQ */
+    .why-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 38px; align-items: center; }
+    .why-photo {
+      width: 100%; aspect-ratio: 4/3; object-fit: cover;
+      border-radius: 22px; border: 5px solid #fff; box-shadow: var(--shadow-lg);
+    }
+    .why-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .why-card {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 16px; padding: 20px; box-shadow: var(--shadow-sm);
+    }
+    .why-card strong { display: block; font-size: 15px; color: var(--navy); margin-bottom: 5px; }
+    .why-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    .faq-list { max-width: 780px; margin: 0 auto; display: grid; gap: 11px; }
+    .faq-list details {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 17px 20px;
+    }
+    .faq-list summary {
+      cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center;
+      font-weight: 700; font-size: 14.5px; color: var(--navy); gap: 14px;
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary::after { content: "+"; font-size: 21px; color: var(--blue); }
+    .faq-list details[open] summary::after { content: "−"; }
+    .faq-list details p { margin: 11px 0 0; font-size: 13.5px; color: var(--muted); }
+
+    /* Footer */
+    .footer {
+      background: #0B2545; color: #C5D7E8; padding: 40px 0 92px; font-size: 13px;
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+    }
+    .footer strong { color: #fff; }
+    .mobile-cta { display: none; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero-grid, .diag-wrap, .calc-grid, .split-tools, .why-grid { grid-template-columns: 1fr; }
+      .hero-float { left: 14px; bottom: 14px; }
+    }
+    @media (max-width: 820px) {
+      .nav-links {
+        display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0;
+        background: #fff; border: 1px solid var(--line); border-radius: 14px;
+        box-shadow: var(--shadow-lg); padding: 16px 20px; flex-direction: column; align-items: stretch; gap: 12px;
+      }
+      .nav-links.open { display: flex; }
+      .menu-btn { display: grid; place-items: center; }
+    }
+    @media (max-width: 640px) {
+      .container { width: calc(100% - 28px); }
+      .section { padding: 58px 0; }
+      .nav-actions .btn { display: none; }
+      .hero { padding: 34px 0 50px; }
+      .hero-float { position: static; margin-top: 12px; max-width: none; }
+      .symptom-grid, .diag-selects, .service-pills, .calc-controls, .why-cards { grid-template-columns: 1fr; }
+      .diag-panel, .diag-result, .calc-panel, .calc-result, .tool-card { padding: 20px 16px; }
+      .mobile-cta {
+        display: flex; position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 90;
+        padding: 8px; border-radius: 15px; background: rgba(255,255,255,0.95);
+        border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(11,37,69,0.2);
+      }
+      .mobile-cta .btn { width: 100%; padding: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="demo-banner">
+    <strong>PROTOTIPE REDESIGN INTERAKTIF</strong> — Contoh konsep modern untuk doiteknik.com (1 nomor resmi, tanpa error plugin &amp; tanpa sisa brand lain).
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="nav-wrap">
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <span class="brand-icon" aria-hidden="true">❄</span>
+        <span class="brand-text">
+          <strong data-bind="brandName">DOI Teknik AC</strong>
+          <small data-bind="areaShort">Jakarta &amp; Bekasi</small>
+        </span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#diagnosa">Cek Masalah AC</a>
+        <a href="#harga">Estimasi Biaya</a>
+        <a href="#area">Cek Area</a>
+        <a href="#jual-ac">Jual AC Bekas</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-wa wa-general" href="#diagnosa">Panggil Teknisi ↗</a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Solusi AC Interaktif · Garansi 30 Hari</span>
+          <h1>AC Bermasalah? Cek <span>Penyebab &amp; Estimasi</span> dalam 30 Detik.</h1>
+          <p>Pilih gejala AC Anda, dapatkan langkah cek mandiri yang aman, lihat perkiraan biaya layanan secara transparan, lalu pesan teknisi berpengalaman ke WhatsApp — tanpa menebak-nebak.</p>
+          <div class="hero-buttons">
+            <a href="#diagnosa" class="btn btn-primary">Mulai Cek Masalah AC ↓</a>
+            <a href="#harga" class="btn btn-outline">Hitung Estimasi Biaya</a>
+          </div>
+          <div class="trust-strip">
+            <div><strong>30 Hari</strong><span>Garansi Pekerjaan</span></div>
+            <div><strong>All Brands</strong><span>Daikin, LG, Panasonic dll.</span></div>
+            <div><strong>09.00–17.00</strong><span>Buka Setiap Hari</span></div>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img class="hero-photo" src="assets/hero-ac-room.webp" alt="Ruangan sejuk modern dengan AC split dinding" width="960" height="720" fetchpriority="high" decoding="async" />
+          <div class="hero-float">
+            <div class="hero-float-ico" aria-hidden="true">🩺</div>
+            <div>
+              <strong>Diagnosa Sebelum Servis</strong>
+              <small>Tahu kemungkinan penyebab &amp; biaya sebelum teknisi datang</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="brands-bar">
+          <span class="lbl">Melayani Semua Merk:</span>
+          <span class="brand-chip">Daikin</span>
+          <span class="brand-chip">Panasonic</span>
+          <span class="brand-chip">LG</span>
+          <span class="brand-chip">Sharp</span>
+          <span class="brand-chip">Midea</span>
+          <span class="brand-chip">Polytron</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. WIZARD DIAGNOSA MANDIRI -->
+    <section class="section section-alt" id="diagnosa">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Cek Mandiri AC</span>
+          <h2>Ada Keluhan Apa pada AC Anda?</h2>
+          <p>Pilih gejala yang paling mirip di bawah ini. Sistem akan memberi saran cek aman dan merangkum pesan booking otomatis untuk teknisi.</p>
+        </div>
+
+        <div class="diag-wrap">
+          <div class="diag-panel">
+            <div class="diag-step-title"><span class="diag-step-num">1</span> Pilih gejala utama AC Anda</div>
+            <div class="symptom-grid" id="symptomGrid"></div>
+
+            <div class="diag-step-title"><span class="diag-step-num">2</span> Lengkapi info unit (opsional tapi membantu)</div>
+            <div class="diag-selects">
+              <div class="field">
+                <label for="diagBrand">Merk AC</label>
+                <select id="diagBrand">
+                  <option value="Daikin">Daikin</option>
+                  <option value="Panasonic">Panasonic</option>
+                  <option value="LG">LG</option>
+                  <option value="Sharp">Sharp</option>
+                  <option value="Midea">Midea</option>
+                  <option value="Polytron">Polytron</option>
+                  <option value="Lainnya">Merk Lainnya</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="diagPk">Kapasitas PK</label>
+                <select id="diagPk">
+                  <option value="0.5-1">0,5 – 1 PK</option>
+                  <option value="1.5-2">1,5 – 2 PK</option>
+                  <option value="commercial">Cassette / Standing</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="diagLastClean">Terakhir Dicuci</label>
+                <select id="diagLastClean">
+                  <option value="baru">&lt; 3 bulan lalu</option>
+                  <option value="sedang" selected>3 – 6 bulan lalu</option>
+                  <option value="lama">&gt; 6 bulan / lupa</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="diag-result" id="diagResult" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. KALKULATOR ESTIMASI BIAYA -->
+    <section class="section" id="harga">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Pengganti Price List Statis</span>
+          <h2>Estimasi Biaya Layanan AC</h2>
+          <p>Hitung perkiraan biaya berdasarkan layanan, ukuran PK, dan jumlah unit sebelum memesan. Harga final dikonfirmasi setelah pengecekan teknisi di lokasi.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="calc-panel">
+            <div class="diag-step-title"><span class="diag-step-num">1</span> Pilih jenis layanan</div>
+            <div class="service-pills" id="servicePills"></div>
+
+            <div class="calc-controls">
+              <div class="field">
+                <label for="calcPk">Kapasitas AC</label>
+                <select id="calcPk">
+                  <option value="0.5-1">0,5 – 1 PK (Split)</option>
+                  <option value="1.5-2">1,5 – 2 PK (Split)</option>
+                  <option value="commercial">Cassette / Standing</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Jumlah Unit</label>
+                <div class="qty-box">
+                  <button type="button" id="qtyMinus" aria-label="Kurangi unit">−</button>
+                  <span id="qtyVal">1</span>
+                  <button type="button" id="qtyPlus" aria-label="Tambah unit">+</button>
+                </div>
+              </div>
+            </div>
+
+            <label class="promo-check">
+              <input type="checkbox" id="promoToggle" />
+              <span>Simulasikan Promo Diskon 25% (sesuai syarat &amp; periode promo)</span>
+            </label>
+          </div>
+
+          <div class="calc-result">
+            <small class="kicker">Estimasi Total (Tarif Contoh)</small>
+            <div class="calc-total" id="calcTotal">Rp 75.000</div>
+            <div class="calc-lines" id="calcLines"></div>
+            <div class="warranty-chip">🛡 Garansi pengerjaan hingga 30 hari</div>
+            <a class="btn btn-wa" id="calcWaBtn" href="#" target="_blank" rel="noopener noreferrer">Pesan Layanan Ini via WA ↗</a>
+            <p class="calc-disclaimer">*Angka di atas adalah estimasi contoh untuk demo. Pemilik bisnis dapat mengganti tarif resmi cukup dari objek <code>PRICE_LIST</code> di kode.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CEK AREA & 4. ESTIMATOR AC BEKAS -->
+    <section class="section section-alt" id="area">
+      <div class="container split-tools">
+        <div class="tool-card">
+          <span class="eyebrow">Area Layanan</span>
+          <h3>Cek Jangkauan Kecamatan Anda</h3>
+          <p>Melayani rumah tangga, ruko, dan kantor di wilayah Jakarta &amp; Bekasi. Cari atau klik kecamatan Anda:</p>
+          <div class="field">
+            <input type="search" id="areaSearch" placeholder="Ketik kecamatan, mis. Tebet, Kelapa Gading, Jatiasih..." aria-label="Cari kecamatan" />
+          </div>
+          <div class="area-filters" id="areaFilters"></div>
+          <div class="area-tags" id="areaTags"></div>
+          <div class="area-status" id="areaStatus">
+            <span>Pilih kecamatan di atas untuk memesan teknisi ke lokasi Anda.</span>
+          </div>
+        </div>
+
+        <div class="tool-card" id="jual-ac">
+          <span class="eyebrow">Jual Beli / Tukar Tambah</span>
+          <h3>Estimasi AC Bekas &amp; Rusak</h3>
+          <p>Punya AC lama yang tidak terpakai atau rusak? Cek kisaran awal penawaran sebelum kirim foto ke WhatsApp:</p>
+          <div class="field" style="margin-bottom:12px">
+            <label for="tiBrand">Merk AC</label>
+            <select id="tiBrand">
+              <option value="Daikin">Daikin</option>
+              <option value="Panasonic">Panasonic</option>
+              <option value="LG">LG</option>
+              <option value="Sharp">Sharp</option>
+              <option value="Midea">Midea</option>
+              <option value="Polytron">Polytron</option>
+              <option value="Lainnya">Lainnya</option>
+            </select>
+          </div>
+          <div class="diag-selects" style="grid-template-columns:1fr 1fr">
+            <div class="field">
+              <label for="tiPk">Kapasitas</label>
+              <select id="tiPk">
+                <option value="0.5-1">0,5 – 1 PK</option>
+                <option value="1.5-2">1,5 – 2 PK</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tiCond">Kondisi Unit</label>
+              <select id="tiCond">
+                <option value="normal">Normal / Dingin</option>
+                <option value="service">Kurang Dingin</option>
+                <option value="rusak">Rusak / Mati</option>
+              </select>
+            </div>
+          </div>
+          <div class="tradein-result">
+            <small>Kisaran Penawaran Awal (Contoh)</small>
+            <strong id="tiRange">Rp 650rb – Rp 1,1 jt</strong>
+            <span>Harga pasti ditentukan setelah cek kondisi indoor/outdoor &amp; tahun produksi.</span>
+          </div>
+          <a class="btn btn-primary" id="tiWaBtn" href="#" target="_blank" rel="noopener noreferrer" style="width:100%">Tawarkan AC Ini via WA ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- KEUNGGULAN -->
+    <section class="section">
+      <div class="container why-grid">
+        <img class="why-photo" src="assets/ac-technician.webp" alt="Teknisi profesional membersihkan dan memeriksa AC split" width="960" height="720" loading="lazy" decoding="async" />
+        <div>
+          <span class="eyebrow">Kenapa DOI Teknik</span>
+          <h2 style="font-family:'Space Grotesk',sans-serif;font-size:clamp(26px,3.4vw,38px);line-height:1.15;margin:14px 0 18px;color:var(--navy)">Teknisi Rapi, Diagnosa Jujur &amp; Bergaransi.</h2>
+          <div class="why-cards">
+            <div class="why-card"><strong>✔ Tanpa Tembak Harga</strong><p>Estimasi &amp; penyebab dijelaskan dulu; isi freon hanya dilakukan bila benar-benar diperlukan.</p></div>
+            <div class="why-card"><strong>✔ Garansi 30 Hari</strong><p>Tenang setelah pengerjaan — jika keluhan sama muncul lagi dalam masa garansi, kami cek ulang.</p></div>
+            <div class="why-card"><strong>✔ Kerja Bersih &amp; Rapi</strong><p>Menggunakan plastik pelindung cuci AC dan peralatan lengkap agar dinding tetap bersih.</p></div>
+            <div class="why-card"><strong>✔ 1 Nomor Resmi</strong><p>Seluruh booking mengarah ke satu WhatsApp resmi sehingga pesanan tidak nyasar.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Tanya Jawab</span>
+          <h2>Pertanyaan Umum Seputar Service AC</h2>
+          <p>Jawaban singkat yang paling sering ditanyakan pelanggan sebelum memesan teknisi.</p>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Kenapa AC menyala tapi cuma keluar angin (tidak dingin)?</summary>
+            <p>Penyebab paling umum adalah filter/evaporator kotor, pengaturan remote bukan di mode <strong>Cool</strong>, unit outdoor kepanasan/kotor, kapasitor melemah, atau adanya kebocoran freon. Coba gunakan fitur Cek Mandiri di atas terlebih dahulu.</p>
+          </details>
+          <details>
+            <summary>Setiap cuci AC apakah wajib tambah freon?</summary>
+            <p>Tidak. Freon berada dalam sistem tertutup dan tidak habis begitu saja jika tidak ada kebocoran pipa. Penambahan freon hanya disarankan bila tekanan memang turun dan titik bocor sudah diperiksa.</p>
+          </details>
+          <details>
+            <summary>Berapa lama idealnya AC rumah dicuci rutin?</summary>
+            <p>Untuk pemakaian harian normal, disarankan setiap <strong>3–4 bulan sekali</strong>. Jika ruangan berdebu atau dipakai hampir 24 jam, idealnya setiap 2–3 bulan.</p>
+          </details>
+          <details>
+            <summary>Apakah benar ada garansi setelah perbaikan?</summary>
+            <p>Ya, layanan service disertai garansi pengerjaan hingga 30 hari sesuai ruang lingkup perbaikan yang tercantum pada nota teknisi.</p>
+          </details>
+          <details>
+            <summary>Apakah melayani hari Sabtu &amp; Minggu?</summary>
+            <p>Ya, layanan buka Senin – Minggu pukul <strong>09.00 – 17.00 WIB</strong>. Disarankan booking lewat WhatsApp agar jadwal kedatangan teknisi bisa disesuaikan.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-bind="brandName">DOI Teknik AC</strong> · Tebet, Jakarta Selatan<br/>
+        <span data-bind="hours">Senin – Minggu, 09.00 – 17.00 WIB</span> · WA Resmi: <strong id="footerWaText">0856-0996-1679</strong>
+      </div>
+      <div>
+        Prototipe interaktif oleh <strong>JABO (Jasa Bikin Online)</strong> — tarif estimasi bersifat contoh.
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-cta">
+    <a class="btn btn-wa wa-general" href="#diagnosa">Chat Teknisi Resmi via WA ↗</a>
+  </div>
+
+  <script>
+    /* =====================================================================
+       KONFIGURASI UTAMA — 1 sumber resmi (tidak ada nomor nyasar!)
+    ===================================================================== */
+    const CONFIG = {
+      brandName: "DOI Teknik AC",
+      areaShort: "Jakarta & Bekasi",
+      whatsapp: "6285609961679", // Nomor resmi utama doiteknik.com
+      whatsappDisplay: "0856-0996-1679",
+      hours: "Senin – Minggu, 09.00 – 17.00 WIB"
+    };
+
+    const DIAGNOSIS = [
+      {
+        id: "tidak-dingin",
+        icon: "🥵",
+        label: "Tidak Dingin",
+        short: "Hanya keluar angin biasa",
+        urgency: "mid",
+        urgencyText: "Perlu Dicek Segera",
+        title: "AC Nyala Tapi Kurang / Tidak Dingin",
+        causes: [
+          "Filter udara & kisi evaporator kotor menghambat hembusan dingin.",
+          "Unit outdoor tertutup debu sehingga pembuangan panas tidak optimal.",
+          "Tekanan freon berkurang karena ada rembesan/kebocoran halus.",
+          "Kapasitor kompresor lemah sehingga outdoor hanya berputar kipas."
+        ],
+        diy: [
+          "Pastikan remote di mode COOL (ikon salju), suhu 18–22°C, bukan FAN/DRY.",
+          "Buka tutup indoor & cuci filter jaring jika terlihat penuh debu.",
+          "Cek apakah kipas unit outdoor di luar berputar normal."
+        ],
+        recService: "cuci-freon",
+        recLabel: "Cuci AC + Cek Tekanan Freon"
+      },
+      {
+        id: "bocor",
+        icon: "💧",
+        label: "Bocor Air",
+        short: "Air menetes dari indoor",
+        urgency: "mid",
+        urgencyText: "Segera Tangani",
+        title: "Air Menetes dari Unit Indoor",
+        causes: [
+          "Saluran pembuangan air (drain) mampet oleh lendir debu/lumut.",
+          "Talang penampungan air kotor atau posisi indoor sedikit miring.",
+          "Evaporator membeku (bunga es) akibat kotor parah atau freon kurang."
+        ],
+        diy: [
+          "Matikan AC sementara agar air tidak menetes ke stopkontak / elektronik.",
+          "Letakkan wadah di bawah titik tetesan untuk mencegah lantai licin.",
+          "Cek ujung selang pembuangan di luar apakah tertekuk atau tersumbat."
+        ],
+        recService: "cuci",
+        recLabel: "Cuci AC & Semprot Drainase"
+      },
+      {
+        id: "bau",
+        icon: "💨",
+        label: "Bau Tak Sedap",
+        short: "Apek, asam, atau lembap",
+        urgency: "low",
+        urgencyText: "Jadwalkan Perawatan",
+        title: "Udara AC Berbau Apek / Asam",
+        causes: [
+          "Jamur dan bakteri menumpuk pada evaporator lembap & filter kotor.",
+          "Saluran drainase kotor atau terhubung dekat bau saluran pembuangan.",
+          "Bau ruangan (asap rokok/masakan) terserap ke dalam unit indoor."
+        ],
+        diy: [
+          "Lepas & bersihkan filter udara, keringkan sebelum dipasang kembali.",
+          "Jalankan mode FAN selama 15 menit untuk mengeringkan bagian dalam.",
+          "Hindari menyemprot parfum langsung ke dalam kisi AC."
+        ],
+        recService: "cuci",
+        recLabel: "Cuci Menyeluruh (Deep Cleaning)"
+      },
+      {
+        id: "berisik",
+        icon: "🔊",
+        label: "Berisik / Getar",
+        short: "Bunyi kasar / berdengung",
+        urgency: "mid",
+        urgencyText: "Disarankan Cek Teknisi",
+        title: "Unit Indoor / Outdoor Berisik",
+        causes: [
+          "Blower fan kotor tidak seimbang atau ada benda asing di dalam kisi.",
+          "Baut casing, bracket outdoor, atau karet peredam getaran kendur.",
+          "Bearing motor kipas aus atau pipa tembaga saling bersentuhan."
+        ],
+        diy: [
+          "Perhatikan apakah bunyi berasal dari indoor atau outdoor.",
+          "Pastikan tidak ada benda longgar di dekat/atas unit outdoor.",
+          "Jangan membuka casing bertegangan listrik tanpa alat yang aman."
+        ],
+        recService: "perbaikan",
+        recLabel: "Pengecekan & Perbaikan Mekanik"
+      },
+      {
+        id: "mati-error",
+        icon: "🚨",
+        label: "Mati / Kedip Error",
+        short: "Tidak menyala / lampu kedip",
+        urgency: "high",
+        urgencyText: "Prioritas Teknisi",
+        title: "AC Mati Total atau Lampu Timer Berkedip",
+        causes: [
+          "Sensor suhu (thermistor) atau modul PCB mengalami gangguan.",
+          "Kabel daya/komunikasi antara indoor & outdoor bermasalah.",
+          "Proteksi error aktif (sering ditandai lampu berkedip berulang)."
+        ],
+        diy: [
+          "Cek baterai remote & pastikan MCB AC dalam posisi ON.",
+          "Catat pola kedipan / kode error di layar AC (jika ada) untuk teknisi.",
+          "Hindari menyalakan-mematikan berulang kali jika muncul bau hangus."
+        ],
+        recService: "perbaikan",
+        recLabel: "Cek Error, Sensor & Modul PCB"
+      },
+      {
+        id: "mcb-turun",
+        icon: "⚡",
+        label: "Listrik Anjlok",
+        short: "MCB jepret saat dinyalakan",
+        urgency: "high",
+        urgencyText: "Bahaya — Matikan AC!",
+        title: "MCB Listrik Turun Saat AC Dinyalakan",
+        causes: [
+          "Korsleting pada kabel, kapasitor, atau motor kompresor.",
+          "Amper kompresor tinggi akibat panas berlebih / outdoor sangat kotor.",
+          "Daya listrik rumah tidak mencukupi atau MCB sudah melemah."
+        ],
+        diy: [
+          "Segera MATIKAN stopkontak AC dan jangan dipaksa nyalakan ulang.",
+          "Foto panel MCB / tipe AC jika aman dilakukan.",
+          "Panggil teknisi untuk pengukuran amper & pengecekan jalur kabel."
+        ],
+        recService: "perbaikan",
+        recLabel: "Inspeksi Kelistrikan & Kompresor"
+      }
+    ];
+
+    /* Tarif contoh — mudah diganti dengan price list resmi */
+    const SERVICES = [
+      { id: "cuci", name: "Cuci AC Rutin", note: "Indoor + outdoor + drain", prices: { "0.5-1": 75000, "1.5-2": 95000, "commercial": 175000 } },
+      { id: "cuci-freon", name: "Cuci + Cek Freon", note: "Cek tekanan & diagnosa", prices: { "0.5-1": 100000, "1.5-2": 125000, "commercial": 225000 } },
+      { id: "freon", name: "Tambah Freon", note: "R32 / R410A (jika kurang)", prices: { "0.5-1": 175000, "1.5-2": 225000, "commercial": 350000 } },
+      { id: "bongkar-pasang", name: "Bongkar Pasang", note: "Pindah / pasang AC", prices: { "0.5-1": 350000, "1.5-2": 450000, "commercial": 750000 } },
+      { id: "perbaikan", name: "Cek & Diagnosa", note: "Kerusakan berat / error", prices: { "0.5-1": 100000, "1.5-2": 125000, "commercial": 200000 } }
+    ];
+
+    /* Daftar area asli sesuai halaman doiteknik.com */
+    const AREAS = {
+      "Jakarta Selatan": ["Cilandak","Jagakarsa","Kebayoran Baru","Kebayoran Lama","Mampang Prapatan","Pancoran","Pasar Minggu","Pesanggrahan","Setia Budi","Tebet"],
+      "Jakarta Pusat": ["Cempaka Putih","Gambir","Johar Baru","Kemayoran","Menteng","Sawah Besar","Senen","Tanah Abang"],
+      "Jakarta Timur": ["Cakung","Cipayung","Ciracas","Duren Sawit","Jatinegara","Kramat Jati","Makassar","Matraman","Pasar Rebo","Pulo Gadung"],
+      "Jakarta Utara": ["Cilincing","Kelapa Gading","Koja","Pademangan","Penjaringan","Tanjung Priok"],
+      "Bekasi": ["Bantar Gebang","Bekasi Barat","Bekasi Selatan","Bekasi Timur","Bekasi Utara","Jatiasih","Jatisampurna","Medan Satria","Mustika Jaya","Pondok Gede","Pondok Melati","Rawalumbu"]
+    };
+
+    const rupiah = (n) => "Rp " + Math.round(n).toLocaleString("id-ID");
+    const waUrl = (msg) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+    // Bind brand
+    document.querySelectorAll("[data-bind]").forEach((el) => {
+      if (CONFIG[el.dataset.bind]) el.textContent = CONFIG[el.dataset.bind];
+    });
+    document.getElementById("footerWaText").textContent = CONFIG.whatsappDisplay;
+    document.querySelectorAll(".wa-general").forEach((el) => {
+      el.href = waUrl(`Halo ${CONFIG.brandName}, saya ingin konsultasi / pesan jasa service AC. Mohon informasinya.`);
+      el.target = "_blank";
+      el.rel = "noopener noreferrer";
+    });
+
+    // Mobile Nav
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+      menuBtn.textContent = open ? "×" : "☰";
+    });
+    navLinks.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.textContent = "☰";
+    }));
+
+    // Scroll Progress
+    const progressEl = document.getElementById("scrollProgress");
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      progressEl.style.width = (h > 0 ? Math.min(100, (window.scrollY / h) * 100) : 0) + "%";
+    }, { passive: true });
+
+    // 1. Diagnosis Wizard
+    const symptomGrid = document.getElementById("symptomGrid");
+    const diagResult = document.getElementById("diagResult");
+    const diagBrand = document.getElementById("diagBrand");
+    const diagPk = document.getElementById("diagPk");
+    const diagLastClean = document.getElementById("diagLastClean");
+    let activeSym = DIAGNOSIS[0];
+
+    symptomGrid.innerHTML = DIAGNOSIS.map((s) => `
+      <button type="button" class="symptom-btn ${s.id === activeSym.id ? "is-active" : ""}" data-sym="${s.id}">
+        <span class="sym-ico" aria-hidden="true">${s.icon}</span>
+        <span><strong>${s.label}</strong><small>${s.short}</small></span>
+      </button>
+    `).join("");
+
+    function renderDiagnosis() {
+      const brand = diagBrand.value;
+      const pk = diagPk.options[diagPk.selectedIndex].text;
+      const clean = diagLastClean.value;
+      const svc = SERVICES.find((x) => x.id === activeSym.recService) || SERVICES[0];
+      const est = svc.prices[diagPk.value] || svc.prices["0.5-1"];
+      const dirtyNote = clean === "lama"
+        ? `<li><strong>Catatan penting:</strong> Karena terakhir dicuci lebih dari 6 bulan lalu, kotoran menumpuk sangat mungkin menjadi pemicu utama.</li>`
+        : "";
+      const urgClass = activeSym.urgency === "high" ? "urgency-high" : activeSym.urgency === "mid" ? "urgency-mid" : "urgency-low";
+
+      const waMsg = `Halo ${CONFIG.brandName}, saya sudah cek masalah AC di website:\n- Keluhan: ${activeSym.label} (${activeSym.title})\n- Merk / PK: ${brand} / ${pk}\n- Terakhir cuci: ${diagLastClean.options[diagLastClean.selectedIndex].text}\n- Rekomendasi: ${activeSym.recLabel}\n\nMohon jadwal pengecekan teknisi & info biayanya. Terima kasih.`;
+
+      diagResult.innerHTML = `
+        <span class="urgency-badge ${urgClass}">● ${activeSym.urgencyText}</span>
+        <h3>${activeSym.title}</h3>
+        <p class="diag-sub">${brand} · ${pk} — berikut panduan singkat sebelum Anda memanggil teknisi.</p>
+
+        <div class="diag-block">
+          <h4>✓ Cek Mandiri Aman (Bisa Dicentang)</h4>
+          <div class="diy-list">
+            ${activeSym.diy.map((item) => `<label class="diy-item"><input type="checkbox" /><span>${item}</span></label>`).join("")}
+          </div>
+        </div>
+
+        <div class="diag-block">
+          <h4>⚙ Kemungkinan Penyebab Teknis</h4>
+          <ul class="cause-list">
+            ${dirtyNote}
+            ${activeSym.causes.map((c) => `<li>${c}</li>`).join("")}
+          </ul>
+        </div>
+
+        <div class="diag-rec">
+          <div><small>Saran Layanan</small><strong>${activeSym.recLabel}</strong></div>
+          <div style="text-align:right"><small>Estimasi Awal</small><strong>${rupiah(est)}*</strong></div>
+        </div>
+
+        <div class="diag-actions">
+          <a class="btn btn-wa" href="${waUrl(waMsg)}" target="_blank" rel="noopener noreferrer">Kirim Diagnosa &amp; Panggil Teknisi ↗</a>
+          <button class="btn btn-outline" type="button" id="applyToCalcBtn" style="color:#0B2545">Hitung di Kalkulator Biaya ↓</button>
+        </div>
+        <p class="diag-note">Diagnosa awal bersifat panduan. Pemeriksaan pasti tetap dilakukan teknisi di lokasi.</p>
+      `;
+
+      document.getElementById("applyToCalcBtn").addEventListener("click", () => {
+        activeSvcId = activeSym.recService;
+        document.getElementById("calcPk").value = diagPk.value;
+        updateServicePills();
+        calcPrice();
+        document.getElementById("harga").scrollIntoView({ behavior: "smooth" });
+      });
+    }
+
+    symptomGrid.querySelectorAll(".symptom-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeSym = DIAGNOSIS.find((d) => d.id === btn.dataset.sym);
+        symptomGrid.querySelectorAll(".symptom-btn").forEach((b) => b.classList.toggle("is-active", b === btn));
+        renderDiagnosis();
+      });
+    });
+    [diagBrand, diagPk, diagLastClean].forEach((el) => el.addEventListener("change", renderDiagnosis));
+
+    // 2. Price Estimator
+    const servicePills = document.getElementById("servicePills");
+    const calcPk = document.getElementById("calcPk");
+    const promoToggle = document.getElementById("promoToggle");
+    let activeSvcId = "cuci";
+    let qty = 1;
+
+    servicePills.innerHTML = SERVICES.map((s) => `
+      <button type="button" class="svc-pill" data-svc="${s.id}">
+        <strong>${s.name}</strong><small>${s.note}</small>
+      </button>
+    `).join("");
+
+    function updateServicePills() {
+      servicePills.querySelectorAll(".svc-pill").forEach((b) => {
+        b.classList.toggle("is-active", b.dataset.svc === activeSvcId);
+      });
+    }
+
+    function calcPrice() {
+      const svc = SERVICES.find((s) => s.id === activeSvcId);
+      const unitPrice = svc.prices[calcPk.value];
+      const sub = unitPrice * qty;
+      const discount = promoToggle.checked ? Math.round(sub * 0.25) : 0;
+      const total = sub - discount;
+
+      document.getElementById("qtyVal").textContent = String(qty);
+      document.getElementById("calcTotal").textContent = rupiah(total);
+      document.getElementById("calcLines").innerHTML = `
+        <div class="calc-line"><span>Layanan</span><strong>${svc.name}</strong></div>
+        <div class="calc-line"><span>Kapasitas</span><strong>${calcPk.options[calcPk.selectedIndex].text}</strong></div>
+        <div class="calc-line"><span>Subtotal (${qty} × ${rupiah(unitPrice)})</span><strong>${rupiah(sub)}</strong></div>
+        ${discount > 0 ? `<div class="calc-line" style="color:#0D9488"><span>Diskon Promo 25%</span><strong>− ${rupiah(discount)}</strong></div>` : ""}
+      `;
+      const waMsg = `Halo ${CONFIG.brandName}, saya mau pesan layanan:\n- Layanan: ${svc.name}\n- Kapasitas: ${calcPk.options[calcPk.selectedIndex].text}\n- Jumlah unit: ${qty}\n- Estimasi: ${rupiah(total)}${discount > 0 ? " (simulasi promo 25%)" : ""}\n\nMohon konfirmasi jadwal teknisi & tarif pastinya.`;
+      document.getElementById("calcWaBtn").href = waUrl(waMsg);
+    }
+
+    servicePills.querySelectorAll(".svc-pill").forEach((b) => {
+      b.addEventListener("click", () => {
+        activeSvcId = b.dataset.svc;
+        updateServicePills();
+        calcPrice();
+      });
+    });
+    document.getElementById("qtyMinus").addEventListener("click", () => { qty = Math.max(1, qty - 1); calcPrice(); });
+    document.getElementById("qtyPlus").addEventListener("click", () => { qty = Math.min(20, qty + 1); calcPrice(); });
+    calcPk.addEventListener("change", calcPrice);
+    promoToggle.addEventListener("change", calcPrice);
+
+    // 3. Area Checker
+    const areaFilters = document.getElementById("areaFilters");
+    const areaTags = document.getElementById("areaTags");
+    const areaSearch = document.getElementById("areaSearch");
+    const areaStatus = document.getElementById("areaStatus");
+    const cities = ["Semua", ...Object.keys(AREAS)];
+    let activeCity = "Semua";
+    let selectedDistrict = "";
+
+    areaFilters.innerHTML = cities.map((c) => `
+      <button type="button" class="area-pill ${c === "Semua" ? "is-active" : ""}" data-city="${c}">${c}</button>
+    `).join("");
+
+    function renderAreas() {
+      const q = areaSearch.value.trim().toLowerCase();
+      const rows = [];
+      Object.entries(AREAS).forEach(([city, list]) => {
+        if (activeCity !== "Semua" && activeCity !== city) return;
+        list.forEach((d) => {
+          if (!q || d.toLowerCase().includes(q) || city.toLowerCase().includes(q)) {
+            rows.push({ city, district: d });
+          }
+        });
+      });
+
+      if (!rows.length) {
+        areaTags.innerHTML = "";
+        areaStatus.className = "area-status warn";
+        areaStatus.innerHTML = `<span>Area "<strong>${q}</strong>" belum tercantum di daftar utama.</span><a class="btn btn-primary" style="padding:8px 14px;font-size:12px" href="${waUrl(`Halo ${CONFIG.brandName}, apakah area ${q} tercover untuk layanan service AC?`)}" target="_blank" rel="noopener noreferrer">Tanya WA ↗</a>`;
+        return;
+      }
+
+      areaTags.innerHTML = rows.map((r) => `
+        <button type="button" class="area-tag ${selectedDistrict === r.district ? "is-selected" : ""}" data-district="${r.district}" data-city="${r.city}">${r.district}</button>
+      `).join("");
+
+      areaTags.querySelectorAll(".area-tag").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          selectedDistrict = btn.dataset.district;
+          const city = btn.dataset.city;
+          areaTags.querySelectorAll(".area-tag").forEach((b) => b.classList.toggle("is-selected", b === btn));
+          areaStatus.className = "area-status";
+          areaStatus.innerHTML = `<span>✓ <strong>${selectedDistrict} (${city})</strong> tercover layanan (${CONFIG.hours}).</span><a class="btn btn-wa" style="padding:8px 14px;font-size:12px" href="${waUrl(`Halo ${CONFIG.brandName}, saya butuh teknisi AC di area ${selectedDistrict}, ${city}. Bisa dijadwalkan?`)}" target="_blank" rel="noopener noreferrer">Panggil ke Sini ↗</a>`;
+        });
+      });
+    }
+
+    areaFilters.querySelectorAll(".area-pill").forEach((p) => {
+      p.addEventListener("click", () => {
+        activeCity = p.dataset.city;
+        areaFilters.querySelectorAll(".area-pill").forEach((b) => b.classList.toggle("is-active", b === p));
+        renderAreas();
+      });
+    });
+    areaSearch.addEventListener("input", renderAreas);
+
+    // 4. Trade-in / Sell Used AC Estimator
+    const tiBrand = document.getElementById("tiBrand");
+    const tiPk = document.getElementById("tiPk");
+    const tiCond = document.getElementById("tiCond");
+    function calcTradeIn() {
+      const base = tiPk.value === "1.5-2" ? [900000, 1500000] : [550000, 950000];
+      const brandBonus = ["Daikin", "Panasonic", "LG"].includes(tiBrand.value) ? 1.15 : 1.0;
+      const condMul = tiCond.value === "normal" ? 1.0 : tiCond.value === "service" ? 0.65 : 0.35;
+      const low = Math.round((base[0] * brandBonus * condMul) / 50000) * 50000;
+      const high = Math.round((base[1] * brandBonus * condMul) / 50000) * 50000;
+      document.getElementById("tiRange").textContent = `${rupiah(low)} – ${rupiah(high)}`;
+      const msg = `Halo ${CONFIG.brandName}, saya ingin menawarkan AC bekas/rusak:\n- Merk: ${tiBrand.value}\n- Kapasitas: ${tiPk.options[tiPk.selectedIndex].text}\n- Kondisi: ${tiCond.options[tiCond.selectedIndex].text}\n\nEstimasi di web: ${rupiah(low)} – ${rupiah(high)}. Saya bisa kirim fotonya sekarang?`;
+      document.getElementById("tiWaBtn").href = waUrl(msg);
+    }
+    [tiBrand, tiPk, tiCond].forEach((el) => el.addEventListener("change", calcTradeIn));
+
+    // Init
+    renderDiagnosis();
+    updateServicePills();
+    calcPrice();
+    renderAreas();
+    calcTradeIn();
+  </script>
+</body>
+</html>
